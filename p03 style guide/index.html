@@ -54,7 +54,7 @@
           <div id="h1h2Colour"><p >#183C59 for h1 and h2 and anchor hover</p></div>
           <div id="h3Colour"><p>#383c43 for h3 and anchor</p></div>
           <div id="h4Colour"><p >#0E4B7C for h4</p></div>
-          <div id="hoverColour"><p>#a0c8e6 for hover on buttons</p></div>
+          <div id="hoverColour"><p>#bbdaec for hover on buttons</p></div>
           <div id="pColour"><p>#222021 for paragraph text</p></div>
           <div id="pageBgColour"><p>gradient of #fafafa to #eef3f7 for page background</p></div>                   
         </div>
@@ -199,21 +199,21 @@
         <h3>Image as a Link</h3>
 
         <h4>CSS selector:</h4>
-        <p>.imgLink, .staticImage, .animatedImage</p>
+        <p>.imgLink, .topImg, .bottomImg</p>
 
         <h4>Sample code:</h4>
         <code>
           &lt;a class="imgLink" href="#"&gt;
-          &lt;img class="animatedImage" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF"&gt;
-          &lt;img class="staticImage" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image"&gt;
+          &lt;img class="bottomImg" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF"&gt;
+          &lt;img class="topImg" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image"&gt;
         &lt;/a&gt;
 
         </code>
 
         <h4>Rendered element:</h4>
         <a class="imgLink" href="#">
-          <img class="animatedImage" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF">
-          <img class="staticImage" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image">
+          <img class="bottomImg" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF">
+          <img class="topImg" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image">
         </a>
       </section>
 
@@ -257,7 +257,7 @@
         <code>
           &lt;nav class="mainNav" aria-label="Main navigation for website"&gt; 
             &lt;div class="siteTitle"&gt; 
-              &lt;a href="#"&gt;Kirsten Lee&lt;/a&gt; 
+              &lt;a href="../index.html"&gt;Kirsten Lee&lt;/a&gt; 
             &lt;/div&gt; 
             &lt;div&gt; 
               &lt;a class="buttonAction" href="#"&gt;home&lt;/a&gt; 
@@ -270,7 +270,7 @@
         <h4>Rendered element:</h4>
         <nav class="mainNav" aria-label="Main navigation for website">
           <div class="siteTitle">
-            <a href="#">Kirsten Lee</a>
+            <a href="../index.html">Kirsten Lee</a>
           </div>
           <div>
             <a class="buttonAction" href="#">home</a>
@@ -316,7 +316,7 @@
         <h3>Project Listing</h3>
 
         <h4>CSS selector:</h4>
-        <p>.projectList, .projectCard, .projectImg (.imgLink, .animatedImage, .staticImage), .projectDesc, .projectListEyebrow, .buttonAction</p>
+        <p>.projectList, .projectCard, .projectImg (.imgLink, .bottomImg, .topImg), .projectDesc, .projectListCategory, .buttonAction</p>
 
         <h4>Sample code:</h4>
         <code>
@@ -324,12 +324,12 @@
             &lt;div class="projectCard"&gt; 
               &lt;div class="projectImg"&gt; 
                 &lt;a class="imgLink" href="analysisTemplate.html"&gt; 
-              &lt;img class="animatedImage" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF"&gt; 
-              &lt;img class="staticImage" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image"&gt; 
+              &lt;img class="bottomImg" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF"&gt; 
+              &lt;img class="topImg" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image"&gt; 
             &lt;/a&gt; 
               &lt;/div&gt; 
               &lt;div class="projectDesc"&gt; 
-                &lt;div class="projectListEyebrow"&gt;&lt;p&gt;UX/UI Design&lt;/p&gt;&lt;p&gt;Interaction Design&lt;/p&gt;&lt;p&gt;Course Project&lt;/p&gt;&lt;/div&gt; 
+                &lt;div class="projectListCategory"&gt;&lt;p&gt;UX/UI Design&lt;/p&gt;&lt;p&gt;Interaction Design&lt;/p&gt;&lt;p&gt;Course Project&lt;/p&gt;&lt;/div&gt; 
                 &lt;a href="#"&gt;&lt;h3&gt;Project title&lt;/h3&gt;&lt;/a&gt; 
                 &lt;h4&gt;May 2024 to July 2024&lt;/h4&gt; 
                 &lt;p&gt;Short project description&lt;/p&gt; 
@@ -340,12 +340,12 @@
             &lt;div class="projectCard"&gt; 
               &lt;div class="projectImg"&gt; 
                 &lt;a class="imgLink" href="analysisTemplate.html"&gt; 
-              &lt;img class="animatedImage" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF"&gt; 
-              &lt;img class="staticImage" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image"&gt; 
+              &lt;img class="bottomImg" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF"&gt; 
+              &lt;img class="topImg" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image"&gt; 
             &lt;/a&gt; 
               &lt;/div&gt; 
               &lt;div class="projectDesc"&gt; 
-                &lt;div class="projectListEyebrow"&gt;&lt;p&gt;UX/UI Design&lt;/p&gt;&lt;p&gt;Interaction Design&lt;/p&gt;&lt;p&gt;Course Project&lt;/p&gt;&lt;/div&gt; 
+                &lt;div class="projectListCategory"&gt;&lt;p&gt;UX/UI Design&lt;/p&gt;&lt;p&gt;Interaction Design&lt;/p&gt;&lt;p&gt;Course Project&lt;/p&gt;&lt;/div&gt; 
                 &lt;a href="#"&gt;&lt;h3&gt;Project title&lt;/h3&gt;&lt;/a&gt; 
                 &lt;h4&gt;May 2024 to July 2024&lt;/h4&gt; 
                 &lt;p&gt;Short project description&lt;/p&gt; 
@@ -356,12 +356,12 @@
             &lt;div class="projectCard"&gt; 
               &lt;div class="projectImg"&gt; 
                 &lt;a class="imgLink" href="analysisTemplate.html"&gt; 
-              &lt;img class="animatedImage" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF"&gt; 
-              &lt;img class="staticImage" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image"&gt; 
+              &lt;img class="bottomImg" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF"&gt; 
+              &lt;img class="topImg" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image"&gt; 
             &lt;/a&gt; 
               &lt;/div&gt; 
               &lt;div class="projectDesc"&gt; 
-                &lt;div class="projectListEyebrow"&gt;&lt;p&gt;UX/UI Design&lt;/p&gt;&lt;p&gt;Interaction Design&lt;/p&gt;&lt;p&gt;Course Project&lt;/p&gt;&lt;/div&gt; 
+                &lt;div class="projectListCategory"&gt;&lt;p&gt;UX/UI Design&lt;/p&gt;&lt;p&gt;Interaction Design&lt;/p&gt;&lt;p&gt;Course Project&lt;/p&gt;&lt;/div&gt; 
                 &lt;a href="#"&gt;&lt;h3&gt;Project title&lt;/h3&gt;&lt;/a&gt; 
                 &lt;h4&gt;May 2024 to July 2024&lt;/h4&gt; 
                 &lt;p&gt;Short project description&lt;/p&gt; 
@@ -376,12 +376,12 @@
         <div class="projectCard">
           <div class="projectImg">
             <a class="imgLink" href="analysisTemplate.html">
-          <img class="animatedImage" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF">
-          <img class="staticImage" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image">
+          <img class="bottomImg" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF">
+          <img class="topImg" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image">
         </a>
           </div>
           <div class="projectDesc">
-            <div class="projectListEyebrow"><p>UX/UI Design</p><p>Interaction Design</p><p>Course Project</p></div>
+            <div class="projectListCategory"><p>UX/UI Design</p><p>Interaction Design</p><p>Course Project</p></div>
             <a href="#"><h3>Project title</h3></a>
             <h4>May 2024 to July 2024</h4>
             <p>Short project description</p>
@@ -392,12 +392,12 @@
         <div class="projectCard">
           <div class="projectImg">
             <a class="imgLink" href="analysisTemplate.html">
-          <img class="animatedImage" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF">
-          <img class="staticImage" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image">
+          <img class="bottomImg" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF">
+          <img class="topImg" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image">
         </a>
           </div>
           <div class="projectDesc">
-            <div class="projectListEyebrow"><p>UX/UI Design</p><p>Interaction Design</p><p>Course Project</p></div>
+            <div class="projectListCategory"><p>UX/UI Design</p><p>Interaction Design</p><p>Course Project</p></div>
             <a href="#"><h3>Project title</h3></a>
             <h4>May 2024 to July 2024</h4>
             <p>Short project description</p>
@@ -408,12 +408,12 @@
         <div class="projectCard">
           <div class="projectImg">
             <a class="imgLink" href="analysisTemplate.html">
-          <img class="animatedImage" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF">
-          <img class="staticImage" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image">
+          <img class="bottomImg" src="../img/iat235TitleGIF.gif" alt="Hero image of IAT235 project title page as an animated GIF">
+          <img class="topImg" src="../img/iat235Title.png" alt="Hero image of IAT235 project title page as a static image">
         </a>
           </div>
           <div class="projectDesc">
-            <div class="projectListEyebrow"><p>UX/UI Design</p><p>Interaction Design</p><p>Course Project</p></div>
+            <div class="projectListCategory"><p>UX/UI Design</p><p>Interaction Design</p><p>Course Project</p></div>
             <a href="#"><h3>Project title</h3></a>
             <h4>May 2024 to July 2024</h4>
             <p>Short project description</p>

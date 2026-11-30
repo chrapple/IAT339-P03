@@ -26,6 +26,15 @@ body {
   border-top-color: #384343;
 }
 
+div {
+  overflow-wrap: break-word;
+}
+
+hr {
+  border-color: #383c43;
+  border-style: dashed;
+}
+
 /* STYLE GUIDE NAV */
 nav a:hover,
 nav a:focus {
@@ -140,7 +149,7 @@ img {
 }
 
 #hoverColour {
-  background-color: #a0c8e6;
+  background-color: #bbdaec;
 }
 
 #hoverColor p,
@@ -211,13 +220,21 @@ https://stackoverflow.com/questions/27752500/how-to-have-an-anim-gif-on-a-link-a
   transition-duration: 0.75s;
 }
 
-.staticImage {
+.imgLink .topImg {
+  display: block;
   position: absolute;
   top: 0;
   left: 0;
+  opacity: 1;
+  transition: opacity 0.75s;
 }
 
-.staticImage:hover {
+.imgLink .topImg:hover {
+  display: block;
+  opacity: 0;
+}
+
+.projectCard:hover .imgLink .topImg {
   opacity: 0;
 }
 
@@ -265,7 +282,9 @@ https://stackoverflow.com/questions/27752500/how-to-have-an-anim-gif-on-a-link-a
   text-decoration: none;
   border-radius: 0.25em;
   padding: 0 0.25em;
-  transition: color, 0.75s;
+
+  background-color: rgba(14, 74, 124, 0);
+  transition: background-color 0.75s;
 }
 .siteTitle a:hover {
   background-color: #bbdaec;
@@ -352,7 +371,7 @@ https://purecss.com/shrinking-header/ */
 .mainFooter {
   display: flex;
   flex-direction: row;
-  padding: 1em 1em 2em 1em;
+  padding: 1em 3em 3em 3em;
 
   background-color: #fafafaf0;
   border-radius: 1em 1em 0 0;
@@ -376,49 +395,58 @@ https://purecss.com/shrinking-header/ */
 
 .projectCard {
   display: grid;
-  grid-template-columns: 4fr 5fr;
+  grid-template-columns: 4fr 4fr;
 
-  max-width: 80%;
+  max-width: 90%;
   padding: 2em;
   gap: 2.5em;
-  align-items: center;
+  align-items: start;
 
   background-color: #fafafa;
   border: 1px #383c435a solid;
   border-radius: 1em;
   box-shadow: 0px 0px 5px 3px rgba(0, 0, 0, 0.15);
 
-  transition-property: background-color, box-shadow, translate;
+  transition-property: box-shadow, translate;
   transition-duration: 0.75s;
 }
 /* for the slide animation https://www.tutorialspoint.com/article/how-to-translate-an-image-or-icon-by-hovering-over-it */
 .projectCard:hover,
 .projectCard:focus {
   box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.15);
-  translate: 20px 0;
+  translate: 4vw 0;
 }
-.projectListEyebrow {
+.projectListCategory {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5em;
-  margin-top: 0;
-  margin-bottom: 0.5em;
+  margin: 0 0 1em 0;
+  max-height: 100%;
+  padding: 0;
 }
-.projectListEyebrow p {
-  padding: 0.5em;
+.projectListCategory p {
+  padding: 0.5rem;
   font-size: 0.75rem;
   border: 1px #383c435a solid;
   border-radius: 0.5em;
-  margin: 1em;
 }
-.projectDesc h3,
+.projectDesc h3 {
+  margin: 0.25rem 0;
+  border-radius: 0.25em;
+  padding: 0.15rem 0;
+  max-width: fit-content;
+  background-color: rgba(14, 74, 124, 0);
+  transition: background-color 0.75s;
+}
+
 .projectDesc a {
   margin: 0;
   text-decoration: none;
 }
 
 .projectDesc h3:hover,
-.projectDesc a:hover {
-  color: #0e4b7c;
+.projectCard:hover h3 {
+  background-color: #bbdaec;
 }
 
 .projectDesc h4 {
@@ -426,12 +454,26 @@ https://purecss.com/shrinking-header/ */
   margin: 0;
 }
 .projectDesc p {
-  margin: 1.5em 0;
+  margin: 1.5rem 0;
 }
 
-/* TEMPLATES */
-section:not(.styleGuide section, .heroImage, #overview, #pageTitle) {
+/* TEMPLATES AND MAIN SITE CONTENT */
+section:not(
+  .styleGuide section,
+  .heroImage,
+  #overview,
+  #pageTitle,
+  .processArtifacts,
+  #contact,
+  #projects
+) {
   margin: 10vh 15vw 0 15vw;
+}
+
+.mainPage section:not(#pageTitle) {
+  margin-bottom: 2em;
+  padding-top: 5vh;
+  padding-bottom: 8vh;
 }
 
 .heroImage {
@@ -457,10 +499,29 @@ section:not(.styleGuide section, .heroImage, #overview, #pageTitle) {
   filter: brightness(60%);
 }
 
+.mainPage .heroImage {
+  animation: colourChanges 7s infinite ease-in-out;
+  height: 45vh;
+}
+
+@keyframes colourChanges {
+  0% {
+    background-color: #bbdaec;
+  }
+  25% {
+    background-color: #183c59;
+  }
+  50% {
+    background-color: #0e4b7c;
+  }
+  100% {
+    background-color: #bbdaec;
+  }
+}
+
 #pageTitle h1 {
   margin: 2em;
   margin-top: 40vh;
-  margin-bottom: 25vh;
   margin-right: auto;
   text-align: left;
   padding: 1em;
@@ -472,15 +533,38 @@ section:not(.styleGuide section, .heroImage, #overview, #pageTitle) {
   box-shadow: 0px 0px 5px 3px rgba(0, 0, 0, 0.15);
 }
 
+#about {
+  margin-top: 5vh;
+}
+
+.highlight {
+  border-radius: 0.25em;
+  background-color: rgba(14, 74, 124, 0);
+  transition: background-color 0.75s;
+}
+#about:hover .highlight {
+  background-color: #bbdaec;
+}
+
+#projects,
+#contact {
+  margin: 0 5vw;
+}
+
 .analysisHeading {
   text-align: center;
   justify-content: center;
   margin: auto;
 }
 
+#overview {
+  margin-top: 25vh;
+}
+
 .analysisOverview {
   display: flex;
   flex-direction: row;
+  justify-content: center;
   gap: 1em;
   text-align: center;
   padding: 1em;
@@ -509,10 +593,9 @@ section:not(.styleGuide section, .heroImage, #overview, #pageTitle) {
 
 .processArtifacts {
   display: flex;
-  flex-direction: row;
-  gap: 1em;
-  margin: 4em;
-  height: 40vh;
+  flex-direction: column;
+  gap: 0.5em;
+  margin: 1em 0;
   max-width: 100%;
 
   align-items: center;
@@ -521,19 +604,26 @@ section:not(.styleGuide section, .heroImage, #overview, #pageTitle) {
 
 .processArtifacts img,
 .processArtifacts video {
-  max-height: 80%;
   max-width: 100%;
+  margin: 0;
+  padding: 0;
   border-radius: 1em;
 }
 
+.captions {
+  margin-top: 0;
+  margin-bottom: 4rem;
+  font-size: 0.8rem;
+}
+
 .problemContainer {
-  padding: 3em 5vw 1em 5vw;
+  padding: 3em 5vw 5em 5vw;
   background-color: #fafafa;
   border-radius: 1em;
   box-shadow: 0px 0px 5px 3px rgba(0, 0, 0, 0.15);
   max-width: 100%;
-  justify-items: center;
-  text-align: center;
+  justify-items: left;
+  text-align: left;
 }
 
 .problemContainer img,
@@ -545,9 +635,20 @@ section:not(.styleGuide section, .heroImage, #overview, #pageTitle) {
 }
 
 /* MEDIA QUERIES (excl mainNav) */
-@media (max-width: 1200px) {
-  .processArtifacts {
+@media (max-width: 1280px) {
+  /* will fill if needed */
+}
+@media (max-width: 1024px) {
+  .projectCard {
+    display: flex;
     flex-direction: column;
+    gap: 1em;
+  }
+  .projectListCategory {
+    gap: 0.25em;
+    max-height: 50%;
+  }
+  .processArtifacts {
     gap: 1em;
   }
   .processArtifacts {
@@ -569,11 +670,15 @@ section:not(.styleGuide section, .heroImage, #overview, #pageTitle) {
     text-align: center;
     justify-self: center;
   }
+  .projectCard {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+  }
   .analysisOverview {
     flex-direction: column;
   }
   .processArtifacts {
-    flex-direction: column;
     gap: 1em;
   }
   .processArtifacts img,
@@ -592,11 +697,15 @@ section:not(.styleGuide section, .heroImage, #overview, #pageTitle) {
     text-align: center;
     justify-self: center;
   }
+  .projectCard {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+  }
   .analysisOverview {
     flex-direction: column;
   }
   .processArtifacts {
-    flex-direction: column;
     gap: 1em;
   }
   .processArtifacts img,
@@ -609,6 +718,9 @@ section:not(.styleGuide section, .heroImage, #overview, #pageTitle) {
   :root {
     font-size: 14px;
   }
+  #projects {
+    margin-left: 0;
+  }
   #pageTitle h1 {
     margin-top: 25vh;
     margin-bottom: 15vh;
@@ -617,11 +729,19 @@ section:not(.styleGuide section, .heroImage, #overview, #pageTitle) {
     text-align: center;
     justify-self: center;
   }
+  .projectCard {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+  }
+  .projectListCategory {
+    row-gap: 0;
+    margin: 0;
+  }
   .analysisOverview {
     flex-direction: column;
   }
   .processArtifacts {
-    flex-direction: column;
     gap: 1em;
   }
   .processArtifacts img,
