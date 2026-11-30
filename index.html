@@ -26,7 +26,7 @@
     <link href="p03 style guide/css/main.css" rel="stylesheet" />
   </head>
 
-  <body>
+  <body class="mainPage">
     <header>
       <nav class="mainNav" aria-label="Main navigation for website">
         <div class="siteTitle">
@@ -35,78 +35,125 @@
         <div>
           <a class="buttonAction" href="#about">about me</a>
           <a class="buttonAction" href="#projects">projects</a>
+          <a class="buttonAction" href="#contact">contact</a>
         </div>
       </nav>
     </header>
 
+    <section class="heroImage" aria-label="Hero Image">
+      <div></div>
+    </section>
+
     <section id="pageTitle">
-      <h1>I'm Kirsten Lee</h1>
+      <h1>kirsten's portfolio</h1>
     </section>
 
     <!-- i want to try something where these two sections are connected -->
-    <section id="about"></section>
+    <section id="about">
+      <h2>about me</h2>
+      <p>
+        I'm <span class="highlight">Kirsten Lee.</span> I'm a current student at
+        <span class="highlight"
+          >Simon Fraser University's School of Interactive Arts and Technology
+          (BSc)</span
+        >
+        with the hopes of breaking into the video games industry as a
+        <span class="highlight">UI/UX designer and programmer.</span>
+      </p>
+      <p>
+        I'm confident in using and learning a variety of software such as
+        <span class="highlight">Figma, Adobe After Effects,</span> and writing
+        in
+        <span class="highlight">Python, Java, Javascript, and HTML/CSS.</span>
+        I'm also experienced in creating UX workflows, wireframing in various
+        fidelities. My hobbies range from playing video games, video editing,
+        creative writing, and digital illustration.
+      </p>
+      <p>
+        I also have a passion for learning foreign languages. I'm in the process
+        of getting a
+        <span class="highlight">certificate in Japanese Studies at SFU</span>,
+        on top of having a DELF French certificate (B1 level) and natively
+        speaking both English and Mandarin Chinese.
+      </p>
+    </section>
 
-    <section id="contact"></section>
+    <hr />
 
     <section id="projects" class="projectList">
+      <h2>Projects</h2>
       <!-- PROJECT ONE -->
       <div class="projectCard">
         <div class="projectImg">
-          <a class="imgLink" href="analysisTemplate.html">
+          <a class="imgLink" href="analysis1.html">
             <img
-              class="animatedImage"
-              src="img/iat235TitleGIF.gif"
-              alt="Hero image of IAT235 project title page as an animated GIF"
+              class="bottomImg"
+              src="img/iat235ThemesPage.jpg"
+              alt="IAT235 project themes page"
             />
             <img
-              class="staticImage"
+              class="topImg"
               src="img/iat235Title.png"
-              alt="Hero image of IAT235 project title page as a static image"
+              alt="Hero image of IAT235 project title page"
             />
           </a>
         </div>
         <div class="projectDesc">
-          <div class="projectListEyebrow">
+          <div class="projectListCategory">
             <p>UX/UI Design</p>
             <p>Interaction Design</p>
             <p>Course Project</p>
           </div>
-          <a href="#"><h3>Project title</h3></a>
+          <a href="analysis1.html"><h3>Venice Biennale Microsite</h3></a>
           <h4>May 2024 to July 2024</h4>
           <p>Short project description</p>
           <a class="buttonAction" href="analysis1.html">See more &rarr;</a>
         </div>
       </div>
 
+      <!-- PROJECT TWO -->
       <div class="projectCard">
         <div class="projectImg">
-          <a class="imgLink" href="analysisTemplate.html">
+          <a class="imgLink" href="analysis2.html">
             <img
-              class="animatedImage"
-              src="img/iat235TitleGIF.gif"
-              alt="Hero image of IAT235 project title page as an animated GIF"
+              class="bottomImg"
+              src="img/iat339ProductsListing.jpg"
+              alt="Image of IAT339 project's product listing page"
             />
             <img
-              class="staticImage"
-              src="img/iat235Title.png"
-              alt="Hero image of IAT235 project title page as a static image"
+              class="topImg"
+              src="img/iat339Home.jpg"
+              alt="Image of IAT339 project's home page"
             />
           </a>
         </div>
 
         <!-- EDIT THIS LATER -->
         <div class="projectDesc">
-          <div class="projectListEyebrow">
-            <p>UX/UI Design</p>
-            <p>Interaction Design</p>
+          <div class="projectListCategory">
+            <p>HTML</p>
+            <p>Web Design</p>
+            <p>Web Development</p>
             <p>Course Project</p>
           </div>
-          <a href="#"><h3>Project title</h3></a>
-          <h4>May 2024 to July 2024</h4>
+          <a href="analysis2.html"><h3>LunarTech Website</h3></a>
+          <h4>September 2026 to November 2026</h4>
           <p>Short project description</p>
-          <a class="buttonAction" href="analysis1.html">See more &rarr;</a>
+          <a class="buttonAction" href="analysis2.html">See more &rarr;</a>
         </div>
       </div>
+    </section>
+
+    <hr />
+
+    <section id="contact">
+      <h2>contact</h2>
+      <p>
+        <a class="inTextLink" href="mailto:kxl4@sfu.ca">Email</a>
+        <a class="inTextLink" href="https://www.linkedin.com/in/kirstenxlee/"
+          >LinkedIn</a
+        >
+      </p>
     </section>
 
     <footer class="mainFooter">
