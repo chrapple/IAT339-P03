@@ -23,16 +23,35 @@
     />
 
     <!-- IMPORT STYLES -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
     <link href="p03 style guide/css/main.css" rel="stylesheet" />
+
+    <!-- IMPORT SCRIPT -->
+    <script src="p03 style guide/script.js" defer></script>
   </head>
 
   <body>
+    <!-- NAVIGATION -->
     <header>
       <nav class="mainNav" aria-label="Main navigation for website">
         <div class="siteTitle">
           <a href="index.html">Kirsten Lee</a>
         </div>
-        <div>
+
+        <!-- for hamburger menu, adapted to be used for small screens: https://www.w3schools.com/howto/howto_js_mobile_navbar.asp -->
+        <button
+          type="button"
+          class="icon"
+          aria-label="Toggle navigation menu"
+          onclick="hamburgerMenu()"
+        >
+          <i class="fa fa-bars"></i>
+        </button>
+
+        <div id="navLinks">
           <a class="buttonAction" href="index.html#about">about me</a>
           <a class="buttonAction" href="index.html#projects">projects</a>
           <a class="buttonAction" href="index.html#contact">contact</a>
@@ -189,6 +208,9 @@
       <div class="footerLinks">
         <p>Project Links for IAT339</p>
         <a class="inTextLink" href="p03 style guide/index.html">Style Guide</a>
+        <a class="inTextLink" href="p03 style guide/index.html#citations"
+          >Citations</a
+        >
         <a class="inTextLink" href="https://github.com/chrapple/IAT339-P03"
           >GitHub Repository</a
         >

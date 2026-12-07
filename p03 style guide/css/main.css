@@ -9,14 +9,11 @@
 
 body {
   background: linear-gradient(#fafafa, #eef3f7);
-  padding: 2rem;
   margin: 0;
-  padding-bottom: 0;
-}
-
-.styleGuide body {
-  background: linear-gradient(#fafafa, #eef3f7);
   padding: 2rem;
+  padding-bottom: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .element {
@@ -255,6 +252,8 @@ https://stackoverflow.com/questions/27752500/how-to-have-an-anim-gif-on-a-link-a
 .mainNav {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
+
   width: 75%;
   margin: auto;
 
@@ -268,14 +267,14 @@ https://stackoverflow.com/questions/27752500/how-to-have-an-anim-gif-on-a-link-a
 
   position: fixed;
   top: 16px;
-  left: 50%;
+  left: 50vw;
   z-index: 1000;
   transform: translateX(-50%);
 }
 .siteTitle {
   margin-left: 1em;
   margin-right: auto;
-  margin-top: 1em;
+  margin-top: 0.75em;
 }
 .siteTitle a {
   font-family: "Bpmf Huninn", "Arial Rounded MT", sans-serif;
@@ -290,8 +289,18 @@ https://stackoverflow.com/questions/27752500/how-to-have-an-anim-gif-on-a-link-a
   background-color: rgba(14, 74, 124, 0);
   transition: background-color 0.75s;
 }
+.mainNav #navLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
 .siteTitle a:hover {
   background-color: #bbdaec;
+}
+
+/* for hamburger menu */
+.mainNav button.icon {
+  display: none;
 }
 .mainNav .buttonAction {
   display: inline-block;
@@ -324,12 +333,13 @@ https://purecss.com/shrinking-header/ */
 
 @keyframes shrink-title {
   to {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
   }
 }
 
 /* specific media queries for the nav bar */
-@media (max-width: 1060px) {
+/* switching to column direction navigation */
+@media (max-width: 1130px) {
   .mainNav {
     display: flex;
     flex-direction: column;
@@ -337,29 +347,52 @@ https://purecss.com/shrinking-header/ */
   .siteTitle {
     margin-left: 0;
     margin-right: 0;
+    margin-top: 1.5em;
   }
   .siteTitle a {
     text-align: center;
     margin: 0;
   }
 }
-@media (max-width: 715px) {
+/* switching to hamburger menu */
+@media (max-width: 790px) {
   .mainNav {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    padding: 1rem 1rem;
   }
   .siteTitle {
     margin-left: 0;
     margin-right: 0;
+    margin-top: 0;
   }
-  .siteTitle a {
-    text-align: center;
-    margin: 0;
-    font-size: 1.25em;
+  /* show hamburger icon */
+  .mainNav button.icon {
+    display: block;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.5em 0.75em;
+    margin-left: auto;
+    border: 0;
+    border-radius: 0.25rem;
+
+    font-size: 1.25rem;
+    background: none;
+    color: #183c59;
+    text-decoration: none;
   }
-  .mainNav .buttonAction {
-    text-align: center;
-    font-size: 75%;
+  .mainNav #navLinks {
+    /* hide nav links */
+    display: none;
+  }
+  /* when the hamburger menu is open, show the nav links */
+  .mainNav.isOpen #navLinks {
+    display: flex;
+    flex-direction: column;
+    flex-basis: 100%;
+    width: 100%;
+    margin-top: 0.5em;
   }
 }
 
@@ -377,12 +410,16 @@ https://purecss.com/shrinking-header/ */
   flex-direction: row;
   padding: 1em 3em 3em 3em;
 
+  align-self: center;
+
   background-color: #fafafaf0;
   border-radius: 1em 1em 0 0;
   box-shadow: 0px -5px 5px 0px rgba(0, 0, 0, 0.15);
 
   margin-top: 20vh;
   margin-bottom: 0;
+  margin-left: 5vw;
+  margin-right: 5vw;
 }
 
 .footerLinks {
@@ -418,7 +455,7 @@ https://purecss.com/shrinking-header/ */
 .projectCard:hover,
 .projectCard:focus {
   box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.15);
-  translate: 4vw 0;
+  translate: 1.5vw 0;
 }
 .projectListCategory {
   display: flex;
@@ -461,11 +498,19 @@ https://purecss.com/shrinking-header/ */
   margin: 1.5rem 0;
 }
 
+/* CONTACT FORM */
 .contactForm {
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
   margin-left: auto;
+  max-width: 100%;
+
+  background-color: #fafafa;
+  border: 1px #383c435a solid;
+  border-radius: 1em;
+  box-shadow: 0px 0px 5px 3px rgba(0, 0, 0, 0.15);
+  padding: 2em;
 }
 
 /* for stytle guide display */
@@ -493,6 +538,17 @@ https://purecss.com/shrinking-header/ */
   border: 1px #383c435a solid;
 }
 
+textarea#contactMessage {
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+  padding: 0.5rem 1rem;
+  border: 1px #383c435a solid;
+
+  min-width: 100%;
+  max-width: 100%;
+  min-height: 7rem;
+}
+
 .contactField input:focus,
 .contactField textarea:focus {
   border: 1px #0e4b7c solid;
@@ -512,13 +568,15 @@ section:not(
   .processArtifacts,
   #projects
 ) {
-  margin: 10vh 15vw 0 15vw;
+  padding: 10vh 15vw 0 15vw;
+  max-width: 100%;
 }
 
 .mainPage section:not(#pageTitle) {
   margin-bottom: 2em;
   padding-top: 5vh;
   padding-bottom: 8vh;
+  max-width: 100%;
 }
 
 .heroImage {
@@ -528,10 +586,9 @@ section:not(
   right: 0;
   z-index: -1;
 
-  overflow-x: hidden;
   overflow-y: hidden;
+  overflow-x: hidden;
 
-  max-width: 100%;
   height: 75vh;
   display: block;
 
@@ -540,13 +597,14 @@ section:not(
 
 .heroImage img {
   object-fit: cover;
-  max-width: 100vw;
+  width: 100%;
+  height: 100%;
   filter: brightness(60%);
 }
 
 .mainPage .heroImage {
   animation: colourChanges 7s infinite ease-in-out;
-  height: 45vh;
+  height: 55vh;
 }
 
 @keyframes colourChanges {
@@ -695,6 +753,14 @@ section:not(
     flex-direction: column;
     gap: 1em;
   }
+  #contact {
+    margin-left: 0;
+    margin-right: 0;
+    flex-direction: column;
+  }
+  .contactForm {
+    margin-left: 0;
+  }
   .projectListCategory {
     gap: 0.25em;
     max-height: 50%;
@@ -714,12 +780,30 @@ section:not(
   :root {
     font-size: 15px;
   }
+  .heroImage {
+    height: 65vh;
+  }
+  .mainPage .heroImage {
+    height: 45vh;
+  }
   #pageTitle h1 {
     margin-top: 30vh;
     margin-left: 0;
     margin-right: 0;
     text-align: center;
     justify-self: center;
+  }
+  #contact {
+    margin-left: 0;
+    margin-right: 0;
+    flex-direction: column;
+  }
+  .contactForm {
+    margin-left: 0;
+  }
+  .contactNames {
+    display: grid;
+    grid-template-columns: 1fr;
   }
   .projectCard {
     display: flex;
@@ -741,12 +825,31 @@ section:not(
   :root {
     font-size: 14px;
   }
+  .heroImage {
+    height: 60vh;
+  }
+  .mainPage .heroImage {
+    height: 45vh;
+  }
   #pageTitle h1 {
     margin-top: 25vh;
+    margin-bottom: 15vh;
     margin-left: 0;
     margin-right: 0;
     text-align: center;
     justify-self: center;
+  }
+  #contact {
+    margin-left: 0;
+    margin-right: 0;
+    flex-direction: column;
+  }
+  .contactForm {
+    margin-left: 0;
+  }
+  .contactNames {
+    display: grid;
+    grid-template-columns: 1fr;
   }
   .projectCard {
     display: flex;
@@ -772,6 +875,12 @@ section:not(
   #projects {
     margin-left: 0;
   }
+  .heroImage {
+    height: 55vh;
+  }
+  .mainPage .heroImage {
+    height: 45vh;
+  }
   #pageTitle h1 {
     margin-top: 25vh;
     margin-bottom: 15vh;
@@ -779,6 +888,18 @@ section:not(
     margin-right: 0;
     text-align: center;
     justify-self: center;
+  }
+  #contact {
+    margin-left: 0;
+    margin-right: 0;
+    flex-direction: column;
+  }
+  .contactForm {
+    margin-left: 0;
+  }
+  .contactNames {
+    display: grid;
+    grid-template-columns: 1fr;
   }
   .projectCard {
     display: flex;
