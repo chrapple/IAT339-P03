@@ -18,8 +18,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     
+    <!-- IMPORT ICONS -->
+    <script
+      src="https://kit.fontawesome.com/4f75125302.js"
+      crossorigin="anonymous"
+    ></script>
+
     <!-- IMPORT STYLES -->
-    <link href="css/main.css" rel="stylesheet">
+    <link href="css/main.css" rel="stylesheet" />
+
+    <!-- IMPORT SCRIPT -->
+    <script src="script.js" defer></script>
 
   </head>
 
@@ -115,24 +124,23 @@
           </div>
       </section>
 
-      <section class="element">
-        <h3>Numbered Lists</h3>
+       <section class="element">
+        <h3>Captions for images and videos</h3>
         <h4>CSS selector:</h4>
-        <p>ol, li</p>
+        <p>.captions</p>
 
         <h4>Sample code:</h4>
         <code>
-          &lt;ol&gt;&lt;li&gt;item 1&lt;/li&gt;&lt;li&gt;item 2&lt;/li&gt;&lt;li&gt;item 3&lt;/li&gt;&lt;/ol&gt;
+          &lt;p class="captions"&gt;This is a sample caption.&lt;/p&gt;
         </code>
+        <div>
 
         <h4>Rendered element:</h4>
-        <div>          
-          <ol>
-            <li> item 1 </li>
-            <li> item 2 </li>
-            <li> item 3 </li>
-          </ol>
+          <div>
+            <p class="captions">This is a sample caption.</p>
+          </div>
       </section>
+
       <section class="element">
         <h3>Unordered Lists</h3>
         <h4>CSS selector:</h4>
@@ -251,33 +259,55 @@
         <h3>Main Navigation</h3>
 
         <h4>CSS selector:</h4>
-        <p>.mainNav</p>
+        <p>.mainNav, icon, #navLinks</p>
 
         <h4>Sample code:</h4>
         <code>
-          &lt;nav class="mainNav" aria-label="Main navigation for website"&gt; 
-            &lt;div class="siteTitle"&gt; 
-              &lt;a href="../index.html"&gt;Kirsten Lee&lt;/a&gt; 
-            &lt;/div&gt; 
-            &lt;div&gt; 
-              &lt;a class="buttonAction" href="#"&gt;home&lt;/a&gt; 
-              &lt;a class="buttonAction" href="#"&gt;about&lt;/a&gt; 
-              &lt;a class="buttonAction" href="#"&gt;projects&lt;/a&gt; 
-            &lt;/div&gt; 
-          &lt;/nav&gt; 
+          &lt;nav class="mainNav" aria-label="Main navigation for website"&gt;
+        &lt;div class="siteTitle"&gt;
+          &lt;a href="#"&gt;Kirsten Lee&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;!-- for hamburger menu, adapted to be used for small screens: https://www.w3schools.com/howto/howto_js_mobile_navbar.asp --&gt;
+        &lt;button
+          type="button"
+          class="icon"
+          aria-label="Toggle navigation menu"
+          onclick="hamburgerMenu()"
+        &gt;
+          &lt;i class="fa fa-bars"&gt;&lt;/i&gt;
+        &lt;/button&gt;
+        &lt;div id="navLinks"&gt;
+          &lt;a class="buttonAction" href="#about"&gt;about me&lt;/a&gt;
+          &lt;a class="buttonAction" href="#projects"&gt;projects&lt;/a&gt;
+          &lt;a class="buttonAction" href="#contact"&gt;contact&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/nav&gt;
+
+
         </code>
 
         <h4>Rendered element:</h4>
         <nav class="mainNav" aria-label="Main navigation for website">
-          <div class="siteTitle">
-            <a href="../index.html">Kirsten Lee</a>
-          </div>
-          <div>
-            <a class="buttonAction" href="#">home</a>
-            <a class="buttonAction" href="#">about</a>
-            <a class="buttonAction" href="#">projects</a>
-          </div>
-        </nav>
+        <div class="siteTitle">
+          <a href="#">Kirsten Lee</a>
+        </div>
+
+        <!-- for hamburger menu, adapted to be used for small screens: https://www.w3schools.com/howto/howto_js_mobile_navbar.asp -->
+        <button
+          type="button"
+          class="icon"
+          aria-label="Toggle navigation menu"
+          onclick="hamburgerMenu()"
+        >
+          <i class="fa fa-bars"></i>
+        </button>
+
+        <div id="navLinks">
+          <a class="buttonAction" href="#about">about me</a>
+          <a class="buttonAction" href="#projects">projects</a>
+          <a class="buttonAction" href="#contact">contact</a>
+        </div>
+      </nav>
       </section>
 
       <h3>Footer</h3>
@@ -541,9 +571,17 @@
 
       <ul>
         <li> Kirsten Lee. (2026). <strong>Incomplete old portfolio</strong> Retrieved from <a href="https://kirstenxlee.wixsite.com/portfolio">https://kirstenxlee.wixsite.com/portfolio</a></li>
+      </ul>
+
+      <ul>
         <li> Braille Institute. Designer. (2019). <strong>Atkinson Hyperlegible [Font]</strong>. Retrieved from <a href="https://fonts.google.com/specimen/Atkinson+Hyperlegible">https://fonts.google.com/specimen/Atkinson+Hyperlegible</a></li>      
         <li> But Ko. Designer. (2015). <strong>Bpmf Huninn [Font]</strong>. Retrieved from <a href="https://fonts.google.com/specimen/Bpmf+Huninn"> https://fonts.google.com/specimen/Bpmf+Huninn</a>.</li>
-        <li> Font Awesome. <strong>Hamburger menu [Icon]</strong>. Retrieved from <a href="https://www.w3schools.com/howto/howto_js_mobile_navbar.asp"> https://www.w3schools.com/howto/howto_js_mobile_navbar.asp</a>.</li>
+      </ul> 
+          
+      <ul>
+        <li> Font Awesome. <strong>Hamburger menu [Icon]</strong>. Retrieved from <a href="https://fontawesome.com/"> https://fontawesome.com/</a>.</li>
+        <li> Font Awesome. <strong>Mail icon [Icon]</strong>. Retrieved from <a href="https://fontawesome.com/"> https://fontawesome.com/</a>.</li>
+        <li> Font Awesome. <strong>LinkedIn icon [Icon]</strong>. Retrieved from <a href="https://fontawesome.com/"> https://fontawesome.com/</a>.</li>
         <li> Pure CSS. (2026). <strong>CSS Shrinking Sticky Header on Scroll</strong>. Retrieved from <a href="https://purecss.com/shrinking-header/"> https://purecss.com/shrinking-header/</a>.</li>
         <li> Stack Overflow. (2015). <strong>How to have an anim gif on a link and play it on hover and reset</strong>. Retrieved from <a href="https://stackoverflow.com/questions/27752500/how-to-have-an-anim-gif-on-a-link-and-play-it-on-hover-and-reset"> https://stackoverflow.com/questions/27752500/how-to-have-an-anim-gif-on-a-link-and-play-it-on-hover-and-reset</a>.</li>
         <li> Tutorials Point. <strong>How to translate an image or icon by hovering over it?</strong>. Retrieved from <a href="https://www.tutorialspoint.com/article/how-to-translate-an-image-or-icon-by-hovering-over-it">https://www.tutorialspoint.com/article/how-to-translate-an-image-or-icon-by-hovering-over-it</a>.</li>
@@ -553,7 +591,7 @@
 
     </section>
 
-<!-- FOOTER -->
+    <!-- FOOTER -->
     <footer class="mainFooter">
       <div>
         <p>©2026 Kirsten Lee</p>
