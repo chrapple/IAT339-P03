@@ -62,6 +62,7 @@ h4,
 label {
   font-family: "Bpmf Huninn", "Arial Rounded MT", sans-serif;
   text-transform: lowercase;
+  text-wrap: wrap;
 }
 
 h1 {
@@ -102,6 +103,7 @@ a {
   font-family: "Atkinson Hyperlegible", "Open Sans", sans-serif;
   color: #383c43;
   margin-top: 0;
+  text-wrap: wrap;
 }
 
 ul {
@@ -300,8 +302,21 @@ https://stackoverflow.com/questions/27752500/how-to-have-an-anim-gif-on-a-link-a
 
 /* for hamburger menu */
 .mainNav button.icon {
-  display: none;
+  display: block;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.5em 0.75em;
+  margin-left: auto;
+  border: 0;
+  border-radius: 0.25rem;
+
+  font-size: 1.25rem;
+  background: none;
+  color: #183c59;
+  text-decoration: none;
 }
+
 .mainNav .buttonAction {
   display: inline-block;
   margin: 1.75em 0.5em 1em 0.5em;
@@ -339,6 +354,12 @@ https://purecss.com/shrinking-header/ */
 
 /* specific media queries for the nav bar */
 /* switching to column direction navigation */
+@media (min-width: 790px) {
+  /* hide the hamburger icon */
+  .mainNav button.icon {
+    display: none;
+  }
+}
 @media (max-width: 1130px) {
   .mainNav {
     display: flex;
@@ -366,21 +387,30 @@ https://purecss.com/shrinking-header/ */
     margin-right: 0;
     margin-top: 0;
   }
-  /* show hamburger icon */
-  .mainNav button.icon {
-    display: block;
-    align-items: center;
-    justify-content: center;
-
-    padding: 0.5em 0.75em;
-    margin-left: auto;
-    border: 0;
-    border-radius: 0.25rem;
-
-    font-size: 1.25rem;
-    background: none;
-    color: #183c59;
-    text-decoration: none;
+  .mainNav #navLinks {
+    /* hide nav links */
+    display: none;
+  }
+  /* when the hamburger menu is open, show the nav links */
+  .mainNav.isOpen #navLinks {
+    display: flex;
+    flex-direction: column;
+    flex-basis: 100%;
+    width: 100%;
+    margin-top: 0.5em;
+    gap: 0.5rem;
+  }
+}
+@media (max-width: 355px) {
+  .mainNav {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    padding: 1rem 1rem;
+  }
+  .siteTitle {
+    margin: 1em;
+    text-align: center;
   }
   .mainNav #navLinks {
     /* hide nav links */
@@ -393,6 +423,7 @@ https://purecss.com/shrinking-header/ */
     flex-basis: 100%;
     width: 100%;
     margin-top: 0.5em;
+    gap: 0.5rem;
   }
 }
 
@@ -409,6 +440,7 @@ https://purecss.com/shrinking-header/ */
   display: flex;
   flex-direction: row;
   padding: 1em 3em 3em 3em;
+  gap: 1.5rem;
 
   align-self: center;
 
@@ -425,6 +457,7 @@ https://purecss.com/shrinking-header/ */
 .footerLinks {
   margin-left: auto;
   text-align: right;
+  flex-wrap: wrap;
 }
 
 /* PROJECT LIST CARD */
@@ -460,16 +493,18 @@ https://purecss.com/shrinking-header/ */
 .projectListCategory {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 0.5em;
   margin: 0 0 1em 0;
-  max-height: 100%;
   padding: 0;
 }
-.projectListCategory p {
+.projectDesc .projectListCategory p {
   padding: 0.5rem;
   font-size: 0.75rem;
   border: 1px #383c435a solid;
   border-radius: 0.5em;
+  margin-top: 0;
+  margin-bottom: 0.5em;
 }
 .projectDesc h3 {
   margin: 0.25rem 0;
@@ -513,7 +548,7 @@ https://purecss.com/shrinking-header/ */
   padding: 2em;
 }
 
-/* for stytle guide display */
+/* for style guide display */
 .styleGuide .contactForm {
   max-width: 40%;
   margin-left: 0;
@@ -521,8 +556,9 @@ https://purecss.com/shrinking-header/ */
 
 .contactNames {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  max-width: 100%;
 }
 
 .contactField {
@@ -534,6 +570,7 @@ https://purecss.com/shrinking-header/ */
 .contactField input {
   border-radius: 0.5rem;
   box-sizing: border-box;
+  min-width: 0;
   padding: 0.5rem 1rem;
   border: 1px #383c435a solid;
 }
@@ -549,11 +586,6 @@ textarea#contactMessage {
   min-height: 7rem;
 }
 
-.contactField input:focus,
-.contactField textarea:focus {
-  border: 1px #0e4b7c solid;
-}
-
 .contactForm .buttonAction {
   padding: 0.75em 1.5em;
   font-size: 1rem;
@@ -566,9 +598,10 @@ section:not(
   #overview,
   #pageTitle,
   .processArtifacts,
+  .problemContainer,
   #projects
 ) {
-  padding: 10vh 15vw 0 15vw;
+  padding: 10vh 15vw 3vh 15vw;
   max-width: 100%;
 }
 
@@ -645,7 +678,7 @@ section:not(
   background-color: rgba(14, 74, 124, 0);
   transition: background-color 0.75s;
 }
-#about:hover .highlight {
+section:hover .highlight {
   background-color: #bbdaec;
 }
 
@@ -658,6 +691,29 @@ section:not(
   flex-direction: row;
   gap: 2em;
   max-width: 100%;
+}
+
+.contactLinks p {
+  margin-bottom: 0.25rem;
+}
+
+.contactLinks i {
+  display: inline;
+  font-size: 1.25rem;
+  background: none;
+  color: #183c59;
+  text-decoration: none;
+}
+
+/* project analysis pages */
+#process h3,
+#process h2,
+#solution h3,
+#solution h2,
+#reflection h3,
+#reflection h2 {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
 }
 
 .analysisHeading {
@@ -691,24 +747,27 @@ section:not(
   transition-duration: 0.75s;
 }
 
-.factCards:hover {
-  box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.15);
-}
-
 .videoContainer {
   justify-self: center;
   margin: 0;
+}
+
+#process,
+#solution {
+  margin-bottom: 8vh;
 }
 
 .processArtifacts {
   display: flex;
   flex-direction: column;
   gap: 0.5em;
-  margin: 1.5em 0;
+  margin: 1.5em 0 2em 0;
   max-width: 100%;
+  max-height: 100%;
 
   align-items: center;
   justify-content: center;
+  text-align: center;
 }
 
 .processArtifacts img,
@@ -721,18 +780,19 @@ section:not(
 
 .captions {
   margin-top: 0;
-  margin-bottom: 4rem;
+  margin-bottom: 1rem;
   font-size: 0.8rem;
 }
 
 .problemContainer {
-  padding: 3em 5vw 5em 5vw;
+  padding: 3em 5vw 2em 5vw;
   background-color: #fafafa;
   border-radius: 1em;
   box-shadow: 0px 0px 5px 3px rgba(0, 0, 0, 0.15);
   max-width: 100%;
   justify-items: left;
   text-align: left;
+  margin: 0 20vw 0 20vw;
 }
 
 .problemContainer img,
@@ -767,13 +827,7 @@ section:not(
   }
   .processArtifacts {
     gap: 1em;
-  }
-  .processArtifacts {
     height: 100%;
-  }
-  .processArtifacts img,
-  .processArtifacts video {
-    max-width: 150%;
   }
 }
 @media (max-width: 768px) {
@@ -801,9 +855,9 @@ section:not(
   .contactForm {
     margin-left: 0;
   }
-  .contactNames {
-    display: grid;
-    grid-template-columns: 1fr;
+  #projects {
+    margin-left: 0;
+    margin-right: 0;
   }
   .projectCard {
     display: flex;
@@ -815,10 +869,6 @@ section:not(
   }
   .processArtifacts {
     gap: 1em;
-  }
-  .processArtifacts img,
-  .processArtifacts video {
-    max-width: 150%;
   }
 }
 @media (max-width: 600px) {
@@ -847,9 +897,9 @@ section:not(
   .contactForm {
     margin-left: 0;
   }
-  .contactNames {
-    display: grid;
-    grid-template-columns: 1fr;
+  #projects {
+    margin-left: 0;
+    margin-right: 0;
   }
   .projectCard {
     display: flex;
@@ -862,11 +912,6 @@ section:not(
   .processArtifacts {
     gap: 1em;
   }
-  .processArtifacts img,
-  .processArtifacts video {
-    height: 200%;
-    max-width: 150%;
-  }
 }
 @media (max-width: 480px) {
   :root {
@@ -876,7 +921,7 @@ section:not(
     margin-left: 0;
   }
   .heroImage {
-    height: 55vh;
+    height: 60vh;
   }
   .mainPage .heroImage {
     height: 45vh;
@@ -898,8 +943,11 @@ section:not(
     margin-left: 0;
   }
   .contactNames {
-    display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  #projects {
+    margin-left: 0;
+    margin-right: 0;
   }
   .projectCard {
     display: flex;
@@ -907,8 +955,8 @@ section:not(
     gap: 1em;
   }
   .projectListCategory {
-    row-gap: 0;
-    margin: 0;
+    row-gap: 0.25em;
+    margin-bottom: 0.5em;
   }
   .analysisOverview {
     flex-direction: column;
@@ -916,9 +964,56 @@ section:not(
   .processArtifacts {
     gap: 1em;
   }
-  .processArtifacts img,
-  .processArtifacts video {
-    height: 200%;
-    max-width: 150%;
+}
+@media (max-width: 355px) {
+  :root {
+    font-size: 14px;
+  }
+  #projects {
+    margin-left: 0;
+  }
+  .heroImage {
+    height: 80vh;
+  }
+  .mainPage .heroImage {
+    height: 45vh;
+  }
+  #pageTitle h1 {
+    margin-top: 35vh;
+    margin-bottom: 15vh;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: center;
+    justify-self: center;
+  }
+  #contact {
+    margin-left: 0;
+    margin-right: 0;
+    flex-direction: column;
+  }
+  .contactForm {
+    margin-left: 0;
+  }
+  .contactNames {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  #projects {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .projectCard {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+  }
+  .projectListCategory {
+    row-gap: 0.25em;
+    margin-bottom: 0.5em;
+  }
+  .analysisOverview {
+    flex-direction: column;
+  }
+  .processArtifacts {
+    gap: 1em;
   }
 }
