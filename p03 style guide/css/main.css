@@ -3,16 +3,21 @@
   Default styling for the style guide 
 */
 
-:root {
-  --text-size: 16px;
+html {
+  min-width: 320px;
+  font-size: clamp(14px, 15px, 16px);
 }
 
 body {
   background: linear-gradient(#fafafa, #eef3f7);
+
   margin: 0;
   padding: 2rem;
   padding-bottom: 0;
+
   max-width: 100%;
+  min-width: 320px;
+
   box-sizing: border-box;
 }
 
@@ -269,7 +274,7 @@ https://stackoverflow.com/questions/27752500/how-to-have-an-anim-gif-on-a-link-a
 
   position: fixed;
   top: 16px;
-  left: 50vw;
+  left: 50%;
   z-index: 1000;
   transform: translateX(-50%);
 }
@@ -487,7 +492,6 @@ https://purecss.com/shrinking-header/ */
 /* for the slide animation https://www.tutorialspoint.com/article/how-to-translate-an-image-or-icon-by-hovering-over-it */
 .projectCard:hover,
 .projectCard:focus {
-  box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.15);
   translate: 1.5vw 0;
 }
 .projectListCategory {
@@ -623,6 +627,8 @@ section:not(
   overflow-x: hidden;
 
   height: 75vh;
+  /* to match html min width */
+  min-width: 320px;
   display: block;
 
   margin-bottom: 1em;
@@ -631,13 +637,14 @@ section:not(
 .heroImage img {
   object-fit: cover;
   width: 100%;
+
   height: 100%;
   filter: brightness(60%);
 }
 
 .mainPage .heroImage {
   animation: colourChanges 7s infinite ease-in-out;
-  height: 55vh;
+  height: 62vh;
 }
 
 @keyframes colourChanges {
@@ -831,14 +838,11 @@ section:hover .highlight {
   }
 }
 @media (max-width: 768px) {
-  :root {
-    font-size: 15px;
-  }
   .heroImage {
     height: 65vh;
   }
   .mainPage .heroImage {
-    height: 45vh;
+    height: 50vh;
   }
   #pageTitle h1 {
     margin-top: 30vh;
@@ -855,10 +859,6 @@ section:hover .highlight {
   .contactForm {
     margin-left: 0;
   }
-  #projects {
-    margin-left: 0;
-    margin-right: 0;
-  }
   .projectCard {
     display: flex;
     flex-direction: column;
@@ -872,9 +872,6 @@ section:hover .highlight {
   }
 }
 @media (max-width: 600px) {
-  :root {
-    font-size: 14px;
-  }
   .heroImage {
     height: 60vh;
   }
@@ -897,10 +894,6 @@ section:hover .highlight {
   .contactForm {
     margin-left: 0;
   }
-  #projects {
-    margin-left: 0;
-    margin-right: 0;
-  }
   .projectCard {
     display: flex;
     flex-direction: column;
@@ -912,13 +905,16 @@ section:hover .highlight {
   .processArtifacts {
     gap: 1em;
   }
+  .problemContainer {
+    margin-left: 3vw;
+    margin-right: 3vw;
+    padding-left: 8vw;
+    padding-right: 8vw;
+  }
 }
 @media (max-width: 480px) {
-  :root {
-    font-size: 14px;
-  }
-  #projects {
-    margin-left: 0;
+  .mainFooter {
+    flex-wrap: wrap;
   }
   .heroImage {
     height: 60vh;
@@ -954,6 +950,9 @@ section:hover .highlight {
     flex-direction: column;
     gap: 1em;
   }
+  .projectCard:hover {
+    translate: none;
+  }
   .projectListCategory {
     row-gap: 0.25em;
     margin-bottom: 0.5em;
@@ -964,19 +963,22 @@ section:hover .highlight {
   .processArtifacts {
     gap: 1em;
   }
+  .problemContainer {
+    margin-left: 3vw;
+    margin-right: 3vw;
+    padding-left: 8vw;
+    padding-right: 8vw;
+  }
 }
 @media (max-width: 355px) {
-  :root {
-    font-size: 14px;
-  }
-  #projects {
-    margin-left: 0;
+  .mainFooter {
+    flex-wrap: wrap;
   }
   .heroImage {
     height: 80vh;
   }
   .mainPage .heroImage {
-    height: 45vh;
+    height: 55vh;
   }
   #pageTitle h1 {
     margin-top: 35vh;
@@ -1015,5 +1017,66 @@ section:hover .highlight {
   }
   .processArtifacts {
     gap: 1em;
+  }
+  .problemContainer {
+    margin-left: 3vw;
+    margin-right: 3vw;
+    padding-left: 8vw;
+    padding-right: 8vw;
+  }
+}
+@media (max-width: 341px) {
+  .mainFooter {
+    flex-wrap: wrap;
+  }
+  .heroImage {
+    height: 80vh;
+  }
+  .mainPage .heroImage {
+    height: 60vh;
+  }
+  #pageTitle h1 {
+    margin-top: 35vh;
+    margin-bottom: 15vh;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: center;
+    justify-self: center;
+  }
+  #contact {
+    margin-left: 0;
+    margin-right: 0;
+    flex-direction: column;
+  }
+  .contactForm {
+    margin-left: 0;
+  }
+  .contactNames {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  #projects {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .projectCard {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+  }
+  .projectListCategory {
+    row-gap: 0.25em;
+    margin-bottom: 0.5em;
+  }
+  .analysisOverview {
+    flex-direction: column;
+  }
+  .processArtifacts {
+    gap: 1em;
+  }
+  .problemContainer {
+    margin-left: 3vw;
+    margin-right: 3vw;
+    padding-left: 8vw;
+    padding-right: 8vw;
   }
 }
