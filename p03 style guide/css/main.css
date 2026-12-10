@@ -247,7 +247,7 @@ https://stackoverflow.com/questions/27752500/how-to-have-an-anim-gif-on-a-link-a
 
 /* VIDEO */
 .videoDemo {
-  max-width: 75vw;
+  width: clamp(30rem, 65vw, 100rem);
   border-radius: 1em;
 }
 
@@ -664,9 +664,10 @@ section:not(
 }
 
 #pageTitle h1 {
-  margin: 2em;
+  margin: 3em;
   margin-top: 30vh;
   margin-right: auto;
+
   text-align: left;
   padding: 1em;
   max-width: fit-content;
@@ -731,7 +732,6 @@ section:hover .highlight {
 }
 
 #overview {
-  /* margin-top: 30vh; */
   margin-top: clamp(5rem, 30vh, 10rem);
 }
 
@@ -759,6 +759,7 @@ section:hover .highlight {
 .videoContainer {
   justify-self: center;
   margin: 0;
+  padding: 0;
 }
 
 #process,
