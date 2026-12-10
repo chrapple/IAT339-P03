@@ -4,8 +4,8 @@
 */
 
 html {
-  min-width: 320px;
-  font-size: clamp(14px, 15px, 16px);
+  min-width: 349px;
+  font-size: clamp(15px, 16px, 18px);
 }
 
 body {
@@ -16,7 +16,7 @@ body {
   padding-bottom: 0;
 
   max-width: 100%;
-  min-width: 320px;
+  min-width: 349px;
 
   box-sizing: border-box;
 }
@@ -159,7 +159,6 @@ img {
   background-color: #bbdaec;
 }
 
-#hoverColor p,
 #borderColour p,
 #h4Colour p,
 #h3Colour p,
@@ -178,7 +177,7 @@ img {
 }
 
 .inTextLink:hover,
-.inTextLink:after,
+.inTextLink::after,
 .inTextLink:focus {
   color: #0e4b7c;
   text-decoration: none;
@@ -262,6 +261,7 @@ https://stackoverflow.com/questions/27752500/how-to-have-an-anim-gif-on-a-link-a
   flex-wrap: wrap;
 
   width: 75%;
+  min-width: 263px;
   margin: auto;
 
   background-color: #fafafaf0;
@@ -409,7 +409,7 @@ https://purecss.com/shrinking-header/ */
 @media (max-width: 355px) {
   .mainNav {
     display: flex;
-    flex-direction: column;
+    /* flex-direction: column; */
     flex-wrap: nowrap;
     padding: 1rem 1rem;
   }
@@ -598,7 +598,7 @@ textarea#contactMessage {
 /* TEMPLATES AND MAIN SITE CONTENT */
 section:not(
   .styleGuide section,
-  .heroImage,
+  .headerImage,
   #overview,
   #pageTitle,
   .processArtifacts,
@@ -616,7 +616,7 @@ section:not(
   max-width: 100%;
 }
 
-.heroImage {
+.headerImage {
   position: absolute;
   top: 0;
   left: 0;
@@ -626,15 +626,16 @@ section:not(
   overflow-y: hidden;
   overflow-x: hidden;
 
-  height: 75vh;
+  height: clamp(20rem, 65vh, 45rem);
   /* to match html min width */
-  min-width: 320px;
+  min-width: 349px;
+  max-height: 35rem;
   display: block;
 
   margin-bottom: 1em;
 }
 
-.heroImage img {
+.headerImage img {
   object-fit: cover;
   width: 100%;
 
@@ -642,9 +643,9 @@ section:not(
   filter: brightness(60%);
 }
 
-.mainPage .heroImage {
+.mainPage .headerImage {
   animation: colourChanges 7s infinite ease-in-out;
-  height: 62vh;
+  height: clamp(14rem, 60vh, 33rem);
 }
 
 @keyframes colourChanges {
@@ -664,7 +665,7 @@ section:not(
 
 #pageTitle h1 {
   margin: 2em;
-  margin-top: 40vh;
+  margin-top: 30vh;
   margin-right: auto;
   text-align: left;
   padding: 1em;
@@ -677,7 +678,7 @@ section:not(
 }
 
 #about {
-  margin-top: 5vh;
+  margin-top: 25vh;
 }
 
 .highlight {
@@ -730,7 +731,8 @@ section:hover .highlight {
 }
 
 #overview {
-  margin-top: 25vh;
+  /* margin-top: 30vh; */
+  margin-top: clamp(5rem, 30vh, 10rem);
 }
 
 .analysisOverview {
@@ -811,9 +813,6 @@ section:hover .highlight {
 }
 
 /* MEDIA QUERIES (excl mainNav) */
-@media (max-width: 1280px) {
-  /* will fill if needed */
-}
 @media (max-width: 1024px) {
   .projectCard {
     display: flex;
@@ -832,20 +831,23 @@ section:hover .highlight {
     gap: 0.25em;
     max-height: 50%;
   }
+  #overview {
+    margin-top: clamp(5rem, 30vh, 10rem);
+  }
   .processArtifacts {
     gap: 1em;
     height: 100%;
   }
 }
 @media (max-width: 768px) {
-  .heroImage {
-    height: 65vh;
+  .headerImage {
+    height: clamp(16rem, 65vh, 28rem);
   }
-  .mainPage .heroImage {
-    height: 50vh;
+  .mainPage .headerImage {
+    height: clamp(15rem, 60vh, 33rem);
   }
   #pageTitle h1 {
-    margin-top: 30vh;
+    margin-top: 25vh;
     margin-left: 0;
     margin-right: 0;
     text-align: center;
@@ -872,11 +874,11 @@ section:hover .highlight {
   }
 }
 @media (max-width: 600px) {
-  .heroImage {
-    height: 60vh;
+  .headerImage {
+    height: clamp(16rem, 60vh, 30rem);
   }
-  .mainPage .heroImage {
-    height: 45vh;
+  .mainPage .headerImage {
+    height: clamp(15rem, 60vh, 35rem);
   }
   #pageTitle h1 {
     margin-top: 25vh;
@@ -912,15 +914,15 @@ section:hover .highlight {
     padding-right: 8vw;
   }
 }
-@media (max-width: 480px) {
+@media (max-width: 475px) {
   .mainFooter {
     flex-wrap: wrap;
   }
-  .heroImage {
-    height: 60vh;
+  .headerImage {
+    height: clamp(16rem, 70vh, 30rem);
   }
-  .mainPage .heroImage {
-    height: 45vh;
+  .mainPage .headerImage {
+    height: clamp(15rem, 60vh, 35rem);
   }
   #pageTitle h1 {
     margin-top: 25vh;
@@ -970,73 +972,18 @@ section:hover .highlight {
     padding-right: 8vw;
   }
 }
-@media (max-width: 355px) {
+@media (max-width: 350px) {
   .mainFooter {
     flex-wrap: wrap;
   }
-  .heroImage {
-    height: 80vh;
+  .headerImage {
+    height: clamp(17rem, 75vh, 30rem);
   }
-  .mainPage .heroImage {
-    height: 55vh;
-  }
-  #pageTitle h1 {
-    margin-top: 35vh;
-    margin-bottom: 15vh;
-    margin-left: 0;
-    margin-right: 0;
-    text-align: center;
-    justify-self: center;
-  }
-  #contact {
-    margin-left: 0;
-    margin-right: 0;
-    flex-direction: column;
-  }
-  .contactForm {
-    margin-left: 0;
-  }
-  .contactNames {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-  }
-  #projects {
-    margin-left: 0;
-    margin-right: 0;
-  }
-  .projectCard {
-    display: flex;
-    flex-direction: column;
-    gap: 1em;
-  }
-  .projectListCategory {
-    row-gap: 0.25em;
-    margin-bottom: 0.5em;
-  }
-  .analysisOverview {
-    flex-direction: column;
-  }
-  .processArtifacts {
-    gap: 1em;
-  }
-  .problemContainer {
-    margin-left: 3vw;
-    margin-right: 3vw;
-    padding-left: 8vw;
-    padding-right: 8vw;
-  }
-}
-@media (max-width: 341px) {
-  .mainFooter {
-    flex-wrap: wrap;
-  }
-  .heroImage {
-    height: 80vh;
-  }
-  .mainPage .heroImage {
-    height: 60vh;
+  .mainPage .headerImage {
+    height: clamp(17rem, 60vh, 35rem);
   }
   #pageTitle h1 {
-    margin-top: 35vh;
+    margin-top: 25vh;
     margin-bottom: 15vh;
     margin-left: 0;
     margin-right: 0;
